@@ -1,0 +1,410 @@
+﻿@model FutureTech.Models.Student
+@{
+    ViewData["Title"] = "Add Student";
+    ViewData["ActivePage"] = "Add";
+}
+
+<style>
+    .form-hero {
+        background: #141414;
+        border: 1px solid #1c1c1c;
+        border-radius: 13px;
+        padding: 24px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .form-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg,#ff5c2b,#378ADD,transparent);
+        }
+
+        .form-hero::after {
+            content: '';
+            position: absolute;
+            right: -40px;
+            top: -40px;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle,rgba(255,92,43,0.05),transparent);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+    .hero-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .hero-icon {
+        width: 46px;
+        height: 46px;
+        background: rgba(255,92,43,0.08);
+        border: 1px solid rgba(255,92,43,0.15);
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .hero-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: #ff5c2b;
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+    .hero-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #e8e8e8;
+    }
+
+    .hero-sub {
+        font-size: 12px;
+        color: #444;
+        margin-top: 3px;
+    }
+
+    .back-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: #444;
+        text-decoration: none;
+        border: 1px solid #1c1c1c;
+        padding: 7px 14px;
+        border-radius: 8px;
+        transition: all 0.15s;
+    }
+
+        .back-btn:hover {
+            border-color: #333;
+            color: #e8e8e8;
+        }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    .form-section {
+        background: #141414;
+        border: 1px solid #1c1c1c;
+        border-radius: 12px;
+        padding: 22px;
+    }
+
+        .form-section.full {
+            grid-column: 1/-1;
+        }
+
+    .fs-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 18px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #191919;
+    }
+
+    .fs-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #ff5c2b;
+        flex-shrink: 0;
+    }
+
+        .fs-dot.blue {
+            background: #378ADD;
+        }
+
+        .fs-dot.green {
+            background: #1D9E75;
+        }
+
+    .fs-label {
+        font-size: 11px;
+        color: #ff5c2b;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        font-weight: 500;
+    }
+
+        .fs-label.blue {
+            color: #378ADD;
+        }
+
+        .fs-label.green {
+            color: #1D9E75;
+        }
+
+    .field-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+        .field.full {
+            grid-column: 1/-1;
+        }
+
+        .field label {
+            font-size: 11px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .field input, .field select {
+            background: #0f0f0f;
+            border: 1px solid #1e1e1e;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 13px;
+            color: #d8d8d8;
+            outline: none;
+            width: 100%;
+            font-family: inherit;
+            transition: border-color 0.15s;
+        }
+
+            .field input:focus, .field select:focus {
+                border-color: #ff5c2b;
+            }
+
+            .field input::placeholder {
+                color: #242424;
+            }
+
+            .field select option {
+                background: #141414;
+            }
+
+    .val-error {
+        font-size: 11px;
+        color: #E24B4A;
+        margin-top: 2px;
+    }
+
+    .upload-zone {
+        background: #0f0f0f;
+        border: 1px dashed #1e1e1e;
+        border-radius: 9px;
+        padding: 22px 16px;
+        text-align: center;
+        cursor: pointer;
+        transition: border-color 0.15s;
+        position: relative;
+    }
+
+        .upload-zone:hover {
+            border-color: #ff5c2b;
+        }
+
+        .upload-zone input[type=file] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+
+    .upload-icon {
+        width: 26px;
+        height: 26px;
+        stroke: #2a2a2a;
+        fill: none;
+        stroke-width: 1.5;
+        margin: 0 auto 8px;
+    }
+
+    .upload-text {
+        font-size: 12px;
+        color: #333;
+    }
+
+    .upload-hint {
+        font-size: 11px;
+        color: #252525;
+        margin-top: 4px;
+    }
+
+    .form-footer {
+        background: #141414;
+        border: 1px solid #1c1c1c;
+        border-radius: 12px;
+        padding: 16px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .footer-hint {
+        font-size: 11px;
+        color: #2e2e2e;
+    }
+
+    .footer-btns {
+        display: flex;
+        gap: 8px;
+    }
+
+    .btn-save {
+        background: #ff5c2b;
+        border: none;
+        color: white;
+        padding: 10px 24px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.15s;
+    }
+
+        .btn-save:hover {
+            background: #e04d20;
+        }
+
+    .btn-cancel {
+        background: transparent;
+        border: 1px solid #1e1e1e;
+        color: #555;
+        padding: 10px 18px;
+        border-radius: 9px;
+        font-size: 13px;
+        text-decoration: none;
+        transition: all 0.15s;
+    }
+
+        .btn-cancel:hover {
+            border-color: #333;
+            color: #e8e8e8;
+        }
+
+    .error-box {
+        background: rgba(226,75,74,0.08);
+        border: 1px solid rgba(226,75,74,0.15);
+        border-left: 3px solid #E24B4A;
+        color: #E24B4A;
+        padding: 12px 16px;
+        border-radius: 0 9px 9px 0;
+        margin-bottom: 16px;
+        font-size: 13px;
+    }
+</style>
+
+<div class="form-hero">
+    <div class="hero-left">
+        <div class="hero-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="8.5" cy="7" r="4" /><line x1="20" y1="8" x2="20" y2="14" /><line x1="23" y1="11" x2="17" y2="11" /></svg>
+        </div>
+        <div>
+            <div class="hero-title">Add New Student</div>
+            <div class="hero-sub">Fill in the student details and upload a profile picture</div>
+        </div>
+    </div>
+    <a href="/Student/Index" class="back-btn">← Back to Students</a>
+</div>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="error-box">@Html.ValidationSummary(false)</div>
+}
+
+<form method="post" action="/Student/Add" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+
+    <div class="form-grid">
+
+        <div class="form-section">
+            <div class="fs-header">
+                <div class="fs-dot"></div>
+                <span class="fs-label">Personal Info</span>
+            </div>
+            <div class="field-grid">
+                <div class="field">
+                    <label>First Name *</label>
+                    <input asp-for="FirstName" placeholder="John" required />
+                    <span asp-validation-for="FirstName" class="val-error"></span>
+                </div>
+                <div class="field">
+                    <label>Last Name *</label>
+                    <input asp-for="LastName" placeholder="Doe" required />
+                    <span asp-validation-for="LastName" class="val-error"></span>
+                </div>
+                <div class="field full">
+                    <label>Email Address *</label>
+                    <input asp-for="Email" type="email" placeholder="john.doe@example.com" required />
+                    <span asp-validation-for="Email" class="val-error"></span>
+                </div>
+                <div class="field full">
+                    <label>Mobile Number *</label>
+                    <input asp-for="MobileNumber" placeholder="+27 83 123 4567" required />
+                    <span asp-validation-for="MobileNumber" class="val-error"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="fs-header">
+                <div class="fs-dot blue"></div>
+                <span class="fs-label blue">Enrolment</span>
+            </div>
+            <div class="field-grid">
+                <div class="field full">
+                    <label>Enrolment Status *</label>
+                    <select asp-for="EnrolmentStatus" required>
+                        <option value="">-- Select Status --</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                    <span asp-validation-for="EnrolmentStatus" class="val-error"></span>
+                </div>
+            </div>
+
+            <div class="ghost-strip ghost-strip-green" style="margin:16px 0;"></div>
+
+            <div class="fs-header" style="margin-top:4px;">
+                <div class="fs-dot green"></div>
+                <span class="fs-label green">Profile Image</span>
+            </div>
+            <div class="upload-zone">
+                <input asp-for="ProfileImage" type="file" accept=".jpg,.jpeg,.png" />
+                <svg class="upload-icon" viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16" /><line x1="12" y1="12" x2="12" y2="21" /><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" /></svg>
+                <div class="upload-text">Click to upload photo</div>
+                <div class="upload-hint">JPEG or PNG — max 5MB</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="form-footer">
+        <span class="footer-hint">Fields marked * are required</span>
+        <div class="footer-btns">
+            <a href="/Student/Index" class="btn-cancel">Cancel</a>
+            <button type="submit" class="btn-save">Save Student</button>
+        </div>
+    </div>
+</form>

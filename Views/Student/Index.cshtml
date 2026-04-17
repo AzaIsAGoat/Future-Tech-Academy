@@ -1,0 +1,508 @@
+﻿@model List<FutureTech.Models.Student>
+@{
+    ViewData["Title"] = "Students";
+    ViewData["ActivePage"] = "Students";
+    var total = Model.Count;
+    var active = Model.Count(s => s.EnrolmentStatus == "Active");
+    var inactive = Model.Count(s => s.EnrolmentStatus == "Inactive");
+}
+
+<style>
+    .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+
+    .page-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #e8e8e8;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4,1fr);
+        gap: 10px;
+        margin-bottom: 8px;
+    }
+
+    .stat-card {
+        background: #141414;
+        border: 1px solid #1c1c1c;
+        border-radius: 11px;
+        padding: 16px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #1c1c1c;
+        }
+
+        .stat-card.c-orange::before {
+            background: #ff5c2b;
+        }
+
+        .stat-card.c-blue::before {
+            background: #378ADD;
+        }
+
+        .stat-card.c-green::before {
+            background: #1D9E75;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle,rgba(255,255,255,0.02),transparent);
+            border-radius: 50%;
+        }
+
+    .stat-label {
+        font-size: 10px;
+        color: #444;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 7px;
+    }
+
+    .stat-num {
+        font-size: 26px;
+        font-weight: 600;
+        color: #e8e8e8;
+    }
+
+        .stat-num.orange {
+            color: #ff5c2b;
+        }
+
+        .stat-num.blue {
+            color: #378ADD;
+        }
+
+        .stat-num.green {
+            color: #1D9E75;
+        }
+
+    .search-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+
+    .search-wrap {
+        flex: 1;
+        position: relative;
+    }
+
+        .search-wrap svg {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            stroke: #333;
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+    .search-input {
+        width: 100%;
+        background: #141414;
+        border: 1px solid #1c1c1c;
+        border-radius: 9px;
+        padding: 9px 12px 9px 34px;
+        font-size: 13px;
+        color: #e8e8e8;
+        outline: none;
+        transition: border-color 0.15s;
+        font-family: inherit;
+    }
+
+        .search-input:focus {
+            border-color: #ff5c2b;
+        }
+
+        .search-input::placeholder {
+            color: #2e2e2e;
+        }
+
+    .btn-search {
+        background: #ff5c2b;
+        border: none;
+        color: white;
+        padding: 9px 18px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.15s;
+    }
+
+        .btn-search:hover {
+            background: #e04d20;
+        }
+
+    .btn-clear {
+        background: transparent;
+        border: 1px solid #1c1c1c;
+        color: #555;
+        padding: 9px 14px;
+        border-radius: 9px;
+        font-size: 13px;
+        text-decoration: none;
+        transition: all 0.15s;
+    }
+
+        .btn-clear:hover {
+            border-color: #333;
+            color: #e8e8e8;
+        }
+
+    .btn-add {
+        background: #ff5c2b;
+        border: none;
+        color: white;
+        padding: 9px 18px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: background 0.15s;
+    }
+
+        .btn-add:hover {
+            background: #e04d20;
+            color: white;
+        }
+
+    .tab-row {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 14px;
+    }
+
+    .tab-btn {
+        padding: 6px 14px;
+        border-radius: 7px;
+        font-size: 12px;
+        color: #444;
+        background: transparent;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: all 0.12s;
+        font-family: inherit;
+    }
+
+        .tab-btn.active {
+            background: #1a1a1a;
+            color: #e8e8e8;
+            border-color: #222;
+        }
+
+        .tab-btn:hover {
+            color: #e8e8e8;
+        }
+
+    .table-card {
+        background: #141414;
+        border: 1px solid #1c1c1c;
+        border-radius: 13px;
+        overflow: hidden;
+    }
+
+    .table-head {
+        display: grid;
+        grid-template-columns: 2.2fr 1.8fr 1.1fr 0.9fr 1.4fr;
+        padding: 10px 18px;
+        border-bottom: 1px solid #191919;
+        font-size: 10px;
+        color: #2e2e2e;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .table-row {
+        display: grid;
+        grid-template-columns: 2.2fr 1.8fr 1.1fr 0.9fr 1.4fr;
+        padding: 12px 18px;
+        border-bottom: 1px solid #181818;
+        align-items: center;
+        transition: background 0.1s;
+    }
+
+        .table-row:last-child {
+            border-bottom: none;
+        }
+
+        .table-row:hover {
+            background: #181818;
+        }
+
+    .stu-cell {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .stu-av {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #1a1a1a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+        color: #ff5c2b;
+        flex-shrink: 0;
+        overflow: hidden;
+    }
+
+        .stu-av img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .stu-name {
+        font-size: 13px;
+        font-weight: 500;
+        color: #d8d8d8;
+    }
+
+    .stu-id {
+        font-size: 10px;
+        color: #2e2e2e;
+    }
+
+    .cell-text {
+        font-size: 12px;
+        color: #555;
+    }
+
+    .badge-act {
+        background: rgba(29,158,117,0.1);
+        color: #1D9E75;
+        border: 1px solid rgba(29,158,117,0.18);
+        font-size: 10px;
+        padding: 3px 9px;
+        border-radius: 10px;
+        display: inline-block;
+    }
+
+    .badge-inact {
+        background: rgba(40,40,40,0.6);
+        color: #444;
+        border: 1px solid #222;
+        font-size: 10px;
+        padding: 3px 9px;
+        border-radius: 10px;
+        display: inline-block;
+    }
+
+    .actions {
+        display: flex;
+        gap: 5px;
+    }
+
+    .btn-edit {
+        background: transparent;
+        border: 1px solid #222;
+        color: #555;
+        padding: 5px 12px;
+        border-radius: 7px;
+        font-size: 11px;
+        text-decoration: none;
+        transition: all 0.12s;
+    }
+
+        .btn-edit:hover {
+            border-color: #ff5c2b;
+            color: #ff5c2b;
+        }
+
+    .btn-deact, .btn-del {
+        background: transparent;
+        border: 1px solid #222;
+        color: #555;
+        padding: 5px 9px;
+        border-radius: 7px;
+        font-size: 11px;
+        cursor: pointer;
+        transition: all 0.12s;
+    }
+
+        .btn-deact:hover {
+            border-color: #EF9F27;
+            color: #EF9F27;
+        }
+
+        .btn-del:hover {
+            border-color: #E24B4A;
+            color: #E24B4A;
+        }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .empty-icon {
+        width: 40px;
+        height: 40px;
+        stroke: #222;
+        fill: none;
+        stroke-width: 1.2;
+        margin: 0 auto 14px;
+    }
+
+    .empty-text {
+        font-size: 14px;
+        color: #333;
+    }
+
+    .view-only {
+        font-size: 11px;
+        color: #2e2e2e;
+    }
+</style>
+
+<div class="page-header">
+    <div class="page-title">Students</div>
+    @if (User.IsInRole("Admin"))
+    {
+        <a href="/Student/Add" class="btn-add">+ Add Student</a>
+    }
+</div>
+
+<div class="section-accent" style="margin-bottom:16px;">
+    <div class="accent-title">Overview</div>
+    <div class="accent-desc">Manage all student records — search, edit, and track enrolment status</div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Total Students</div>
+        <div class="stat-num">@total</div>
+    </div>
+    <div class="stat-card c-orange">
+        <div class="stat-label">Active</div>
+        <div class="stat-num orange">@active</div>
+    </div>
+    <div class="stat-card c-blue">
+        <div class="stat-label">Inactive</div>
+        <div class="stat-num blue">@inactive</div>
+    </div>
+    <div class="stat-card c-green">
+        <div class="stat-label">Your Role</div>
+        <div class="stat-num" style="font-size:15px;padding-top:6px;color:@(User.IsInRole("Admin") ? "#ff5c2b" : "#378ADD");">
+            @(User.IsInRole("Admin") ? "Admin" : "Viewer")
+        </div>
+    </div>
+</div>
+
+<div class="ghost-strip"></div>
+
+<form method="get" action="/Student/Index" class="search-row">
+    <div class="search-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+        <input type="text" name="search" value="@ViewBag.SearchTerm"
+               class="search-input" placeholder="Search by name, email or ID..." />
+    </div>
+    <button type="submit" class="btn-search">Search</button>
+    @if (!string.IsNullOrEmpty(ViewBag.SearchTerm as string))
+    {
+        <a href="/Student/Index" class="btn-clear">Clear</a>
+    }
+</form>
+
+<div class="tab-row">
+    <button class="tab-btn active">All (@total)</button>
+    <button class="tab-btn">Active (@active)</button>
+    <button class="tab-btn">Inactive (@inactive)</button>
+</div>
+
+<div class="table-card">
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <svg class="empty-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg>
+            <div class="empty-text">No students found</div>
+        </div>
+    }
+    else
+    {
+        <div class="table-head">
+            <div>Student</div><div>Email</div><div>Mobile</div><div>Status</div><div>Actions</div>
+        </div>
+        @foreach (var student in Model)
+        {
+            <div class="table-row">
+                <div class="stu-cell">
+                    <div class="stu-av">
+                        @if (!string.IsNullOrEmpty(student.ProfileImageUrl))
+                        {
+                            <img src="@student.ProfileImageUrl" alt="@student.FirstName" />
+                        }
+                        else
+                        {
+                            @student.FirstName?.Substring(0, 1).ToUpper()
+                        }
+                    </div>
+                    <div>
+                        <div class="stu-name">@student.FirstName @student.LastName</div>
+                        <div class="stu-id">@student.Id?.Substring(0, 8)...</div>
+                    </div>
+                </div>
+                <div class="cell-text">@student.Email</div>
+                <div class="cell-text">@student.MobileNumber</div>
+                <div>
+                    <span class="@(student.EnrolmentStatus == "Active" ? "badge-act" : "badge-inact")">
+                        @student.EnrolmentStatus
+                    </span>
+                </div>
+                <div class="actions">
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a href="/Student/Edit/@student.Id" class="btn-edit">Edit</a>
+                        <form method="post" action="/Student/SoftDelete" style="display:inline"
+                              onsubmit="return confirm('Mark @student.FirstName as inactive?')">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@student.Id" />
+                            <button type="submit" class="btn-deact" title="Deactivate">⏸</button>
+                        </form>
+                        <form method="post" action="/Student/Delete" style="display:inline"
+                              onsubmit="return confirm('Permanently delete @student.FirstName @student.LastName?')">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@student.Id" />
+                            <button type="submit" class="btn-del" title="Delete">✕</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="view-only">View only</span>
+                    }
+                </div>
+            </div>
+        }
+    }
+</div>
