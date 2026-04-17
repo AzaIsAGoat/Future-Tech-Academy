@@ -1,0 +1,456 @@
+﻿@model FutureTech.Models.Student
+@{
+    ViewData["Title"] = "Edit Student";
+    ViewData["ActivePage"] = "Students";
+}
+
+<style>
+    .form-hero {
+        background: #141414;
+        border: 1px solid #1c1c1c;
+        border-radius: 13px;
+        padding: 24px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .form-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg,#378ADD,#ff5c2b,transparent);
+        }
+
+        .form-hero::after {
+            content: '';
+            position: absolute;
+            right: -40px;
+            top: -40px;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle,rgba(55,138,221,0.04),transparent);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+    .hero-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .hero-av {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #1a1a1a;
+        border: 2px solid #222;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 600;
+        color: #ff5c2b;
+        overflow: hidden;
+        flex-shrink: 0;
+    }
+
+        .hero-av img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .hero-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #e8e8e8;
+    }
+
+    .hero-sub {
+        font-size: 12px;
+        color: #444;
+        margin-top: 3px;
+    }
+
+    .back-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: #444;
+        text-decoration: none;
+        border: 1px solid #1c1c1c;
+        padding: 7px 14px;
+        border-radius: 8px;
+        transition: all 0.15s;
+    }
+
+        .back-btn:hover {
+            border-color: #333;
+            color: #e8e8e8;
+        }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    .form-section {
+        background: #141414;
+        border: 1px solid #1c1c1c;
+        border-radius: 12px;
+        padding: 22px;
+    }
+
+        .form-section.full {
+            grid-column: 1/-1;
+        }
+
+    .fs-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 18px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #191919;
+    }
+
+    .fs-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #ff5c2b;
+        flex-shrink: 0;
+    }
+
+        .fs-dot.blue {
+            background: #378ADD;
+        }
+
+        .fs-dot.green {
+            background: #1D9E75;
+        }
+
+    .fs-label {
+        font-size: 11px;
+        color: #ff5c2b;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        font-weight: 500;
+    }
+
+        .fs-label.blue {
+            color: #378ADD;
+        }
+
+        .fs-label.green {
+            color: #1D9E75;
+        }
+
+    .field-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+        .field.full {
+            grid-column: 1/-1;
+        }
+
+        .field label {
+            font-size: 11px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .field input, .field select {
+            background: #0f0f0f;
+            border: 1px solid #1e1e1e;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 13px;
+            color: #d8d8d8;
+            outline: none;
+            width: 100%;
+            font-family: inherit;
+            transition: border-color 0.15s;
+        }
+
+            .field input:focus, .field select:focus {
+                border-color: #ff5c2b;
+            }
+
+            .field select option {
+                background: #141414;
+            }
+
+    .val-error {
+        font-size: 11px;
+        color: #E24B4A;
+        margin-top: 2px;
+    }
+
+    .current-img-card {
+        background: #0f0f0f;
+        border: 1px solid #1e1e1e;
+        border-radius: 9px;
+        padding: 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .cur-img {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #1a1a1a;
+        overflow: hidden;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: 600;
+        color: #ff5c2b;
+    }
+
+        .cur-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .cur-info {
+        font-size: 12px;
+        color: #555;
+    }
+
+    .cur-name {
+        font-size: 13px;
+        font-weight: 500;
+        color: #888;
+        margin-bottom: 2px;
+    }
+
+    .upload-zone {
+        background: #0f0f0f;
+        border: 1px dashed #1e1e1e;
+        border-radius: 9px;
+        padding: 18px 16px;
+        text-align: center;
+        cursor: pointer;
+        transition: border-color 0.15s;
+        position: relative;
+    }
+
+        .upload-zone:hover {
+            border-color: #ff5c2b;
+        }
+
+        .upload-zone input[type=file] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+
+    .upload-icon {
+        width: 22px;
+        height: 22px;
+        stroke: #222;
+        fill: none;
+        stroke-width: 1.5;
+        margin: 0 auto 7px;
+    }
+
+    .upload-text {
+        font-size: 12px;
+        color: #2e2e2e;
+    }
+
+    .form-footer {
+        background: #141414;
+        border: 1px solid #1c1c1c;
+        border-radius: 12px;
+        padding: 16px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .footer-hint {
+        font-size: 11px;
+        color: #2e2e2e;
+    }
+
+    .footer-btns {
+        display: flex;
+        gap: 8px;
+    }
+
+    .btn-save {
+        background: #ff5c2b;
+        border: none;
+        color: white;
+        padding: 10px 24px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.15s;
+    }
+
+        .btn-save:hover {
+            background: #e04d20;
+        }
+
+    .btn-cancel {
+        background: transparent;
+        border: 1px solid #1e1e1e;
+        color: #555;
+        padding: 10px 18px;
+        border-radius: 9px;
+        font-size: 13px;
+        text-decoration: none;
+        transition: all 0.15s;
+    }
+
+        .btn-cancel:hover {
+            border-color: #333;
+            color: #e8e8e8;
+        }
+</style>
+
+<div class="form-hero">
+    <div class="hero-left">
+        <div class="hero-av">
+            @if (!string.IsNullOrEmpty(Model.ProfileImageUrl))
+            {
+                <img src="@Model.ProfileImageUrl" alt="Profile" />
+            }
+            else
+            {
+                @Model.FirstName?.Substring(0, 1).ToUpper()
+            }
+        </div>
+        <div>
+            <div class="hero-title">@Model.FirstName @Model.LastName</div>
+            <div class="hero-sub">Editing student record · ID: @Model.Id?.Substring(0, 8)...</div>
+        </div>
+    </div>
+    <a href="/Student/Index" class="back-btn">← Back to Students</a>
+</div>
+
+<form method="post" action="/Student/Edit" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="ProfileImageUrl" />
+
+    <div class="form-grid">
+
+        <div class="form-section">
+            <div class="fs-header">
+                <div class="fs-dot"></div>
+                <span class="fs-label">Personal Info</span>
+            </div>
+            <div class="field-grid">
+                <div class="field">
+                    <label>First Name *</label>
+                    <input asp-for="FirstName" required />
+                    <span asp-validation-for="FirstName" class="val-error"></span>
+                </div>
+                <div class="field">
+                    <label>Last Name *</label>
+                    <input asp-for="LastName" required />
+                    <span asp-validation-for="LastName" class="val-error"></span>
+                </div>
+                <div class="field full">
+                    <label>Email Address *</label>
+                    <input asp-for="Email" type="email" required />
+                    <span asp-validation-for="Email" class="val-error"></span>
+                </div>
+                <div class="field full">
+                    <label>Mobile Number *</label>
+                    <input asp-for="MobileNumber" required />
+                    <span asp-validation-for="MobileNumber" class="val-error"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="fs-header">
+                <div class="fs-dot blue"></div>
+                <span class="fs-label blue">Enrolment</span>
+            </div>
+            <div class="field-grid">
+                <div class="field full">
+                    <label>Enrolment Status *</label>
+                    <select asp-for="EnrolmentStatus" required>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                    <span asp-validation-for="EnrolmentStatus" class="val-error"></span>
+                </div>
+            </div>
+
+            <div class="ghost-strip ghost-strip-green" style="margin:16px 0;"></div>
+
+            <div class="fs-header" style="margin-top:4px;">
+                <div class="fs-dot green"></div>
+                <span class="fs-label green">Profile Image</span>
+            </div>
+
+            <div class="current-img-card">
+                <div class="cur-img">
+                    @if (!string.IsNullOrEmpty(Model.ProfileImageUrl))
+                    {
+                        <img src="@Model.ProfileImageUrl" alt="Current photo" />
+                    }
+                    else
+                    {
+                        @Model.FirstName?.Substring(0, 1).ToUpper()
+                    }
+                </div>
+                <div>
+                    <div class="cur-name">@Model.FirstName @Model.LastName</div>
+                    <div class="cur-info">Upload below to replace current photo</div>
+                </div>
+            </div>
+
+            <div class="upload-zone">
+                <input asp-for="ProfileImage" type="file" accept=".jpg,.jpeg,.png" />
+                <svg class="upload-icon" viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16" /><line x1="12" y1="12" x2="12" y2="21" /><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" /></svg>
+                <div class="upload-text">Click to upload new photo</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="form-footer">
+        <span class="footer-hint">Changes saved to Cosmos DB · Images stored in Azure Blob</span>
+        <div class="footer-btns">
+            <a href="/Student/Index" class="btn-cancel">Cancel</a>
+            <button type="submit" class="btn-save">Update Student</button>
+        </div>
+    </div>
+</form>
