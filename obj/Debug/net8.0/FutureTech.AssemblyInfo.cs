@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FutureTech")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+43cf6bcb5358b585698ad210130cc56a1f6315d1")]
 [assembly: System.Reflection.AssemblyProductAttribute("FutureTech")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FutureTech")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
