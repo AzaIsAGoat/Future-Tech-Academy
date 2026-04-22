@@ -11,13 +11,13 @@ namespace FutureTech.Controllers
         private readonly CosmosDbService _cosmosDbService;
         private readonly BlobStorageService _blobStorageService;
 
-        public StudentController(CosmosDbService cosmosDbService, BlobStorageService blobStorageService)
+        public StudentController(CosmosDbService cosmosDbService,
+            BlobStorageService blobStorageService)
         {
             _cosmosDbService = cosmosDbService;
             _blobStorageService = blobStorageService;
         }
 
-        // GET - Student List (Dashboard)
         public async Task<IActionResult> Index(string search)
         {
             List<Student> students;
@@ -27,38 +27,27 @@ namespace FutureTech.Controllers
             else
                 students = await _cosmosDbService.GetStudentsAsync();
 
-            // Generate SAS URLs for all profile images
             foreach (var student in students)
             {
                 if (!string.IsNullOrEmpty(student.ProfileImageUrl))
-                    student.ProfileImageUrl = _blobStorageService.GenerateSasUrl(student.ProfileImageUrl);
+                    student.ProfileImageUrl =
+                        _blobStorageService.GenerateSasUrl(student.ProfileImageUrl);
             }
 
             ViewBag.SearchTerm = search;
             return View(students);
         }
 
-        // GET - Add Student Form
-        // 🔒 Admin only
-        [Authorize(Roles = "Admin")]
-        public IActionResult Add()
-        {
-            return View(new Student());
-        }
-
-        // POST - Save New Student
+        public IActionResult Add() => View(new Student());
 
         [HttpPost]
-        [Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Add(Student student)
         {
-            if (!ModelState.IsValid)
-                return View(student);
+            if (!ModelState.IsValid) return View(student);
 
             try
             {
-                // Handle image upload
                 if (student.ProfileImage != null && student.ProfileImage.Length > 0)
                 {
                     var imageUrl = await _blobStorageService.UploadImageAsync(
@@ -77,46 +66,33 @@ namespace FutureTech.Controllers
             }
         }
 
-        // GET - Edit Student Form
-        // 🔒 Admin only
-        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(string id)
         {
             var student = await _cosmosDbService.GetStudentAsync(id);
-            if (student == null)
-                return NotFound();
-
+            if (student == null) return NotFound();
             return View(student);
         }
 
-        // POST - Update Student
         [HttpPost]
-        // 🔒 Admin only
-        [Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(Student student)
         {
-            if (!ModelState.IsValid)
-                return View(student);
+            if (!ModelState.IsValid) return View(student);
 
             try
             {
-                // Handle new image upload if provided
                 if (student.ProfileImage != null && student.ProfileImage.Length > 0)
                 {
-                    // Delete old image first
                     var existing = await _cosmosDbService.GetStudentAsync(student.Id);
                     if (!string.IsNullOrEmpty(existing?.ProfileImageUrl))
                         await _blobStorageService.DeleteImageAsync(existing.ProfileImageUrl);
 
-                    // Upload new image
                     var imageUrl = await _blobStorageService.UploadImageAsync(
                         student.ProfileImage, student.Id);
                     student.ProfileImageUrl = imageUrl;
                 }
                 else
                 {
-                    // Keep existing image URL
                     var existing = await _cosmosDbService.GetStudentAsync(student.Id);
                     student.ProfileImageUrl = existing?.ProfileImageUrl;
                 }
@@ -132,10 +108,7 @@ namespace FutureTech.Controllers
             }
         }
 
-        // POST - Soft Delete
         [HttpPost]
-        // 🔒 Admin only
-        [Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SoftDelete(string id)
         {
@@ -144,16 +117,12 @@ namespace FutureTech.Controllers
             return RedirectToAction("Index");
         }
 
-        // POST - Hard Delete
         [HttpPost]
-        // 🔒 Admin only
-        [Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(string id)
         {
             try
             {
-                // Delete image from blob storage first
                 var student = await _cosmosDbService.GetStudentAsync(id);
                 if (!string.IsNullOrEmpty(student?.ProfileImageUrl))
                     await _blobStorageService.DeleteImageAsync(student.ProfileImageUrl);

@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using System.ComponentModel.DataAnnotations;
 
 namespace FutureTech.Models
 {
@@ -8,28 +9,33 @@ namespace FutureTech.Models
         public string Id { get; set; } = Guid.NewGuid().ToString();
 
         [JsonProperty("firstName")]
-        public string FirstName { get; set; }
+        [Required(ErrorMessage = "First name is required.")]
+        public string FirstName { get; set; } = null!;
 
         [JsonProperty("lastName")]
-        public string LastName { get; set; }
+        [Required(ErrorMessage = "Last name is required.")]
+        public string LastName { get; set; } = null!;
 
         [JsonProperty("email")]
-        public string Email { get; set; }
+        [Required(ErrorMessage = "Email is required.")]
+        [EmailAddress(ErrorMessage = "Invalid email format.")]
+        public string Email { get; set; } = null!;
 
         [JsonProperty("mobileNumber")]
-        public string MobileNumber { get; set; }
+        [Required(ErrorMessage = "Mobile number is required.")]
+        public string MobileNumber { get; set; } = null!;
 
         [JsonProperty("enrolmentStatus")]
-        public string EnrolmentStatus { get; set; } // "Active" or "Inactive"
-                                                    // NOT required - optional profile image URL
+        [Required(ErrorMessage = "Enrolment status is required.")]
+        public string EnrolmentStatus { get; set; } = null!;
+
         [JsonProperty("profileImageUrl", NullValueHandling = NullValueHandling.Ignore)]
-        public string? ProfileImageUrl { get; set; }
+        public string? ProfileImageUrl { get; set; } = null;
 
         [JsonProperty("isDeleted")]
         public bool IsDeleted { get; set; } = false;
 
-        // NOT stored in Cosmos DB - only used for form file upload
         [Newtonsoft.Json.JsonIgnore]
-        public IFormFile ProfileImage { get; set; }
+        public IFormFile ProfileImage { get; set; } = null!;
     }
 }

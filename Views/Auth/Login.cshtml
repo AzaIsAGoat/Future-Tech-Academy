@@ -106,15 +106,6 @@
             margin-bottom: 24px;
         }
 
-        .access-label {
-            font-size: 10px;
-            color: #2e2e2e;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            text-align: center;
-            margin-bottom: 14px;
-        }
-
         .error-box {
             background: rgba(226,75,74,0.08);
             border: 1px solid rgba(226,75,74,0.15);
@@ -124,6 +115,15 @@
             border-radius: 0 9px 9px 0;
             font-size: 13px;
             margin-bottom: 18px;
+        }
+
+        .label {
+            font-size: 10px;
+            color: #2e2e2e;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            text-align: center;
+            margin-bottom: 14px;
         }
 
         .google-btn {
@@ -140,7 +140,6 @@
             font-size: 14px;
             font-weight: 500;
             text-decoration: none;
-            cursor: pointer;
             transition: border-color 0.15s;
             font-family: inherit;
         }
@@ -152,9 +151,9 @@
 
         .footer-note {
             font-size: 11px;
-            color: #222;
+            color: #1e1e1e;
             text-align: center;
-            margin-top: 22px;
+            margin-top: 20px;
         }
     </style>
 </head>
@@ -163,7 +162,6 @@
         <div class="logo">F</div>
         <div class="app-name">FutureTech Academy</div>
         <div class="app-sub">Student Management Portal</div>
-
         <div class="divider"></div>
 
         @if (Context.Request.Query.ContainsKey("error"))
@@ -171,10 +169,10 @@
             <div class="error-box">@Context.Request.Query["error"]</div>
         }
 
-        <div class="access-label">Administrator Sign In</div>
+        <div class="label">Sign in to continue</div>
 
         <a href="/Auth/GoogleLogin" class="google-btn">
-            <svg width="18" height="18" viewBox="0 0 24 24">
+            <svg width="16" height="16" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
                 <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
                 <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
@@ -183,7 +181,7 @@
             Continue with Google
         </a>
 
-        <p class="footer-note">Access restricted to authorised administrators only</p>
+        <p class="footer-note">FutureTech Academy · Student Management System</p>
     </div>
 </body>
 </html>

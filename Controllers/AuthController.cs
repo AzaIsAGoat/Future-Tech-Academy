@@ -9,14 +9,6 @@ namespace FutureTech.Controllers
 {
     public class AuthController : Controller
     {
-        // GET /Auth/Login
-        private readonly RoleService _roleService;
-
-        public AuthController(RoleService roleService)
-        {
-            _roleService = roleService;
-        }
-
         public IActionResult Login()
         {
             if (User.Identity.IsAuthenticated)
@@ -39,35 +31,8 @@ namespace FutureTech.Controllers
                 CookieAuthenticationDefaults.AuthenticationScheme);
 
             if (!result.Succeeded)
-                return RedirectToAction("Login", new { error = "Google authentication failed." });
-
-            // Get email from Google claims
-            var email = result.Principal.FindFirstValue(ClaimTypes.Email);
-
-            // Determine role
-            var role = _roleService.GetRole(email);
-
-            if (role == "Unauthorized")
-            {
-                await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-                return RedirectToAction("Login", new
-                {
-                    error = "Access denied. You are not authorised to use this system."
-                });
-            }
-
-            // Add role claim to the existing claims
-            var claims = result.Principal.Claims.ToList();
-            claims.Add(new Claim(ClaimTypes.Role, role));
-
-            var identity = new ClaimsIdentity(claims,
-                CookieAuthenticationDefaults.AuthenticationScheme);
-            var principal = new ClaimsPrincipal(identity);
-
-            // Re-sign in with role claim added
-            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-            await HttpContext.SignInAsync(
-                CookieAuthenticationDefaults.AuthenticationScheme, principal);
+                return RedirectToAction("Login",
+                    new { error = "Google authentication failed. Please try again." });
 
             return RedirectToAction("Index", "Student");
         }
@@ -76,11 +41,6 @@ namespace FutureTech.Controllers
         {
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
             return RedirectToAction("Login");
-        }
-
-        public IActionResult AccessDenied()
-        {
-            return View();
         }
     }
 }
