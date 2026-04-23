@@ -37,6 +37,7 @@
       "FutureTech/1.0.0": {
         "dependencies": {
           "Azure.Storage.Blobs": "12.27.0",
+          "BCrypt.Net-Next": "4.1.0",
           "FluentAssertions": "8.9.0",
           "Microsoft.AspNetCore.Authentication.Cookies": "2.3.9",
           "Microsoft.AspNetCore.Authentication.Google": "8.0.0",
@@ -397,6 +398,17 @@
         },
         "compile": {
           "lib/net8.0/Azure.Storage.Common.dll": {}
+        }
+      },
+      "BCrypt.Net-Next/4.1.0": {
+        "runtime": {
+          "lib/netstandard2.1/BCrypt.Net-Next.dll": {
+            "assemblyVersion": "4.1.0.0",
+            "fileVersion": "4.1.0.0"
+          }
+        },
+        "compile": {
+          "lib/netstandard2.1/BCrypt.Net-Next.dll": {}
         }
       },
       "Castle.Core/5.1.1": {
@@ -3320,6 +3332,13 @@
       "sha512": "sha512-XaT6CDcSshZb7KaCTwc6m4EouZbLBg7ciOEpsJSdJCvkNsZJQCvPKw7V5TtXno19AA1NpwtsZriYque8mzbQVg==",
       "path": "azure.storage.common/12.26.0",
       "hashPath": "azure.storage.common.12.26.0.nupkg.sha512"
+    },
+    "BCrypt.Net-Next/4.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-5YT3DKllmtkyW68PjURu/V1TOe4MKiByKwsRNVcfYE1S5KuFTeozdmKzyNzolKiQF391OXCaQtINvYT3j1ERzQ==",
+      "path": "bcrypt.net-next/4.1.0",
+      "hashPath": "bcrypt.net-next.4.1.0.nupkg.sha512"
     },
     "Castle.Core/5.1.1": {
       "type": "package",

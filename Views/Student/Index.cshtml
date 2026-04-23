@@ -2,6 +2,7 @@
 @{
     ViewData["Title"] = "Students";
     ViewData["ActivePage"] = "Students";
+    var isAdmin = User.IsInRole("Admin");
     var total = Model.Count;
     var active = Model.Count(s => s.EnrolmentStatus == "Active");
     var inactive = Model.Count(s => s.EnrolmentStatus == "Inactive");
@@ -57,17 +58,6 @@
 
         .stat-card.c-green::before {
             background: #1D9E75;
-        }
-
-        .stat-card::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: 60px;
-            height: 60px;
-            background: radial-gradient(circle,rgba(255,255,255,0.02),transparent);
-            border-radius: 50%;
         }
 
     .stat-label {
@@ -149,12 +139,7 @@
         font-size: 13px;
         font-weight: 500;
         cursor: pointer;
-        transition: background 0.15s;
     }
-
-        .btn-search:hover {
-            background: #e04d20;
-        }
 
     .btn-clear {
         background: transparent;
@@ -164,13 +149,7 @@
         border-radius: 9px;
         font-size: 13px;
         text-decoration: none;
-        transition: all 0.15s;
     }
-
-        .btn-clear:hover {
-            border-color: #333;
-            color: #e8e8e8;
-        }
 
     .btn-add {
         background: #ff5c2b;
@@ -180,45 +159,15 @@
         border-radius: 9px;
         font-size: 13px;
         font-weight: 500;
-        cursor: pointer;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        transition: background 0.15s;
     }
 
         .btn-add:hover {
             background: #e04d20;
             color: white;
-        }
-
-    .tab-row {
-        display: flex;
-        gap: 4px;
-        margin-bottom: 14px;
-    }
-
-    .tab-btn {
-        padding: 6px 14px;
-        border-radius: 7px;
-        font-size: 12px;
-        color: #444;
-        background: transparent;
-        border: 1px solid transparent;
-        cursor: pointer;
-        transition: all 0.12s;
-        font-family: inherit;
-    }
-
-        .tab-btn.active {
-            background: #1a1a1a;
-            color: #e8e8e8;
-            border-color: #222;
-        }
-
-        .tab-btn:hover {
-            color: #e8e8e8;
         }
 
     .table-card {
@@ -360,6 +309,17 @@
             border-color: #E24B4A;
             color: #E24B4A;
         }
+    /* Disabled state for viewers */
+    .btn-disabled {
+        background: transparent;
+        border: 1px solid #1a1a1a;
+        color: #2a2a2a;
+        padding: 5px 12px;
+        border-radius: 7px;
+        font-size: 11px;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
 
     .empty-state {
         text-align: center;
@@ -379,16 +339,11 @@
         font-size: 14px;
         color: #333;
     }
-
-    .view-only {
-        font-size: 11px;
-        color: #2e2e2e;
-    }
 </style>
 
 <div class="page-header">
     <div class="page-title">Students</div>
-    @if (User.IsInRole("Admin"))
+    @if (isAdmin)
     {
         <a href="/Student/Add" class="btn-add">+ Add Student</a>
     }
@@ -396,7 +351,16 @@
 
 <div class="section-accent" style="margin-bottom:16px;">
     <div class="accent-title">Overview</div>
-    <div class="accent-desc">Manage all student records — search, edit, and track enrolment status</div>
+    <div class="accent-desc">
+        @if (isAdmin)
+        {
+            <text>Manage all student records — search, edit, and track enrolment</text>
+        }
+        else
+        {
+            <text>Viewing all student records — read only access</text>
+        }
+    </div>
 </div>
 
 <div class="stats-grid">
@@ -414,8 +378,8 @@
     </div>
     <div class="stat-card c-green">
         <div class="stat-label">Your Role</div>
-        <div class="stat-num" style="font-size:15px;padding-top:6px;color:@(User.IsInRole("Admin") ? "#ff5c2b" : "#378ADD");">
-            @(User.IsInRole("Admin") ? "Admin" : "Viewer")
+        <div class="stat-num" style="font-size:15px;padding-top:6px;color:@(isAdmin ? "#ff5c2b" : "#378ADD");">
+            @(isAdmin ? "Admin" : "Viewer")
         </div>
     </div>
 </div>
@@ -435,12 +399,6 @@
     }
 </form>
 
-<div class="tab-row">
-    <button class="tab-btn active">All (@total)</button>
-    <button class="tab-btn">Active (@active)</button>
-    <button class="tab-btn">Inactive (@inactive)</button>
-</div>
-
 <div class="table-card">
     @if (!Model.Any())
     {
@@ -452,7 +410,8 @@
     else
     {
         <div class="table-head">
-            <div>Student</div><div>Email</div><div>Mobile</div><div>Status</div><div>Actions</div>
+            <div>Student</div><div>Email</div><div>Mobile</div>
+            <div>Status</div><div>Actions</div>
         </div>
         @foreach (var student in Model)
         {
@@ -465,6 +424,7 @@
                         }
                         else
                         {
+
                             @student.FirstName?.Substring(0, 1).ToUpper()
                         }
                     </div>
@@ -481,16 +441,18 @@
                     </span>
                 </div>
                 <div class="actions">
-                    @if (User.IsInRole("Admin"))
+                    @if (isAdmin)
                     {
                         <a href="/Student/Edit/@student.Id" class="btn-edit">Edit</a>
-                        <form method="post" action="/Student/SoftDelete" style="display:inline"
+                        <form method="post" action="/Student/SoftDelete"
+                              style="display:inline"
                               onsubmit="return confirm('Mark @student.FirstName as inactive?')">
                             @Html.AntiForgeryToken()
                             <input type="hidden" name="id" value="@student.Id" />
                             <button type="submit" class="btn-deact" title="Deactivate">⏸</button>
                         </form>
-                        <form method="post" action="/Student/Delete" style="display:inline"
+                        <form method="post" action="/Student/Delete"
+                              style="display:inline"
                               onsubmit="return confirm('Permanently delete @student.FirstName @student.LastName?')">
                             @Html.AntiForgeryToken()
                             <input type="hidden" name="id" value="@student.Id" />
@@ -499,7 +461,9 @@
                     }
                     else
                     {
-                        <span class="view-only">View only</span>
+                        <span class="btn-disabled">Edit</span>
+                        <span class="btn-disabled">⏸</span>
+                        <span class="btn-disabled">✕</span>
                     }
                 </div>
             </div>
