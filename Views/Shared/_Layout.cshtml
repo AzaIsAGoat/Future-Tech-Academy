@@ -1,11 +1,30 @@
-﻿<!DOCTYPE html>
+﻿@{
+    Layout = null;
+    // Extract user info safely
+    var userName = User.Identity?.Name ?? "User";
+    var userInitial = !string.IsNullOrEmpty(userName) ? userName.Substring(0, 1).ToUpper() : "U";
+    var userEmail = User.Claims.FirstOrDefault(c => c.Type == System.Security.Claims.ClaimTypes.Email)?.Value ?? "no-email@academy.com";
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - FutureTech Academy</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
+        /* CSS VARIABLES ALIGNED WITH LOGIN/SETUP */
+        :root {
+            --body-bg: #0a0a0a;
+            --sidebar-bg: #111111; /* Slightly lighter than body for depth */
+            --accent-orange: #ff5c2b;
+            --accent-blue: #378ADD;
+            --grid-line: #1c1c1c;
+            --text-main: #e8e8e8;
+            --text-muted: #555555;
+            --cutout-active-bg: #1a1a1a; /* Darker grey for the cutout itself */
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -13,460 +32,374 @@
         }
 
         body {
-            font-family: 'Inter',system-ui,sans-serif;
-            background: #0f0f0f;
-            background-image: radial-gradient(circle,#1a1a1a 1px,transparent 1px);
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--body-bg);
+            /* Grid background restored */
+            background-image: radial-gradient(circle, var(--grid-line) 1px, transparent 1px);
             background-size: 22px 22px;
-            color: #e8e8e8;
+            color: var(--text-main);
             min-height: 100vh;
             display: flex;
+            overflow-x: hidden;
+            position: relative;
         }
 
+            /* Restoring the Orange Ambient Glow */
             body::before {
                 content: '';
                 position: fixed;
-                top: -120px;
-                left: -120px;
-                width: 400px;
-                height: 400px;
-                background: radial-gradient(circle,rgba(255,92,43,0.06) 0%,transparent 70%);
-                pointer-events: none;
-                z-index: 0;
-            }
-
-            body::after {
-                content: '';
-                position: fixed;
-                bottom: -100px;
-                right: -100px;
+                top: -100px;
+                left: -100px;
                 width: 500px;
                 height: 500px;
-                background: radial-gradient(circle,rgba(55,138,221,0.05) 0%,transparent 70%);
+                background: radial-gradient(circle, rgba(255,92,43,0.08) 0%, transparent 65%);
                 pointer-events: none;
                 z-index: 0;
             }
 
+        /* FLOATING SIDEBAR */
         .sidebar {
-            width: 64px;
-            background: #111;
-            border-right: 1px solid #1c1c1c;
+            width: 260px;
+            background: var(--sidebar-bg);
+            margin: 20px;
+            border-radius: 30px;
             display: flex;
             flex-direction: column;
-            align-items: stretch;
             position: fixed;
             top: 0;
             left: 0;
             bottom: 0;
             z-index: 200;
-            transition: width 0.22s ease;
-            overflow: hidden;
+            padding: 30px 0;
+            border: 1px solid var(--grid-line);
+            transition: all 0.3s ease;
         }
 
-            .sidebar.expanded {
-                width: 220px;
+            /* Dynamic status line on sidebar top */
+            .sidebar::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 30px;
+                right: 30px;
+                height: 2px;
+                background: linear-gradient(90deg, var(--accent-orange), var(--accent-blue), transparent);
+                border-radius: 2px;
             }
 
-        .sb-top {
-            display: flex;
-            align-items: center;
-            padding: 12px 14px;
-            gap: 10px;
-            border-bottom: 1px solid #1c1c1c;
-            min-height: 56px;
+        /* PROFILE SECTION */
+        .sb-profile {
+            text-align: center;
+            padding: 0 20px 40px;
+            position: relative;
         }
 
-        .sb-logo {
-            width: 34px;
-            height: 34px;
-            background: #ff5c2b;
-            border-radius: 9px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            font-weight: 700;
-            color: white;
-            flex-shrink: 0;
-            text-decoration: none;
-        }
-
-        .sb-brand {
-            font-size: 13px;
-            font-weight: 600;
-            color: #e8e8e8;
-            white-space: nowrap;
-            opacity: 0;
-            transition: opacity 0.18s;
-            overflow: hidden;
-        }
-
-        .sidebar.expanded .sb-brand {
-            opacity: 1;
-        }
-
-        .sb-toggle {
-            margin-left: auto;
-            background: none;
-            border: none;
-            cursor: pointer;
+        .profile-img-container {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.05);
             padding: 4px;
-            flex-shrink: 0;
+            position: relative;
+        }
+            /* Orange status arc from login page */
+            .profile-img-container::after {
+                content: '';
+                position: absolute;
+                top: -2px;
+                left: -2px;
+                right: -2px;
+                bottom: -2px;
+                border-radius: 50%;
+                border: 2px solid var(--accent-orange);
+                clip-path: inset(0 0 40% 40%);
+            }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #1a1a1a;
+            border: 1px solid var(--grid-line);
             display: flex;
             align-items: center;
             justify-content: center;
+            font-weight: 700;
+            color: var(--accent-orange);
+            font-size: 22px;
         }
 
-            .sb-toggle svg {
-                width: 15px;
-                height: 15px;
-                stroke: #444;
-                fill: none;
-                stroke-width: 1.8;
-                transition: stroke 0.15s;
-            }
+        .user-name {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fff;
+        }
 
-            .sb-toggle:hover svg {
-                stroke: #ff5c2b;
-            }
+        .user-email {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
 
+        /* NAV ITEMS */
         .nav-items {
             display: flex;
             flex-direction: column;
-            gap: 3px;
-            padding: 10px 8px;
             flex: 1;
+            padding-left: 20px;
         }
 
         .nav-item {
+            position: relative;
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 9px 10px;
-            border-radius: 9px;
-            cursor: pointer;
+            gap: 15px;
+            padding: 14px 25px;
             text-decoration: none;
-            transition: background 0.12s;
-            min-width: 0;
-            white-space: nowrap;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: all 0.2s ease;
         }
-
-            .nav-item:hover {
-                background: #1a1a1a;
-            }
-
-            .nav-item.active {
-                background: #1e1e1e;
-            }
 
             .nav-item svg {
-                width: 17px;
-                height: 17px;
-                stroke: #444;
-                fill: none;
-                stroke-width: 1.5;
-                flex-shrink: 0;
-                transition: stroke 0.12s;
+                width: 18px;
+                height: 18px;
+                fill: currentColor;
             }
 
-            .nav-item:hover svg, .nav-item.active svg {
-                stroke: #ff5c2b;
+            .nav-item:hover {
+                color: #fff;
             }
 
-        .nav-label {
-            font-size: 13px;
-            color: #666;
-            opacity: 0;
-            transition: opacity 0.18s;
-            overflow: hidden;
+            /* DYNAMIC ACTIVE STATE WITH CUTOUT (ALIGNED COLORS) */
+            .nav-item.active {
+                background: var(--cutout-active-bg); /* Darker gray for the cutout */
+                color: #fff;
+                border-radius: 30px 0 0 30px;
+                border: 1px solid var(--grid-line);
+                border-right: none;
+            }
+
+                /* Top and Bottom curves of the cutout */
+                .nav-item.active::before,
+                .nav-item.active::after {
+                    content: '';
+                    position: absolute;
+                    right: -1px; /* aligns with sidebar border */
+                    width: 30px;
+                    height: 30px;
+                    background: transparent;
+                    pointer-events: none;
+                }
+
+                .nav-item.active::before {
+                    top: -31px;
+                    border-radius: 0 0 30px 0;
+                    box-shadow: 15px 15px 0 15px var(--cutout-active-bg);
+                }
+
+                .nav-item.active::after {
+                    bottom: -31px;
+                    border-radius: 30px 0 0 0;
+                    box-shadow: 15px -15px 0 15px var(--cutout-active-bg);
+                }
+
+                /* The Orange Dot Indicator */
+                .nav-item.active::after {
+                    content: '•';
+                    color: var(--accent-orange);
+                    position: absolute;
+                    left: -10px;
+                    font-size: 24px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    border: none;
+                    box-shadow: none;
+                }
+
+        /* Visual Footer */
+        .sb-footer {
+            padding: 20px;
+            margin-top: auto;
+            position: relative;
         }
 
-        .sidebar.expanded .nav-label {
-            opacity: 1;
+        .active-users-label {
+            font-size: 9px;
+            color: var(--accent-orange);
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 12px;
         }
 
-        .nav-item.active .nav-label {
-            color: #e8e8e8;
+        .user-stack {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
         }
 
-        .sb-divider {
-            height: 1px;
-            background: linear-gradient(90deg,transparent,#ff5c2b22,transparent);
-            margin: 6px 8px;
+        .stack-item {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid var(--sidebar-bg);
+            margin-left: -10px;
+            background: #222;
+            border: 1px solid var(--grid-line);
         }
 
+            .stack-item:first-child {
+                margin-left: 0;
+            }
+
+        .stack-more {
+            background: rgba(255,92,43,0.1);
+            color: var(--accent-orange);
+            font-size: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            border: 1px solid rgba(255,92,43,0.2);
+        }
+
+        .world-map {
+            width: 100%;
+            opacity: 0.1;
+            filter: sepia(1) hue-rotate(-15deg) saturate(3);
+        }
+
+        /* MAIN CONTENT WRAPPER */
         .main-wrapper {
-            margin-left: 64px;
+            margin-left: 300px;
             flex: 1;
             display: flex;
             flex-direction: column;
             min-height: 100vh;
-            position: relative;
             z-index: 1;
-            transition: margin-left 0.22s ease;
         }
 
-            .main-wrapper.shifted {
-                margin-left: 220px;
-            }
-
         .topbar {
-            height: 56px;
-            background: rgba(17,17,17,0.95);
-            border-bottom: 1px solid #1c1c1c;
+            height: 80px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 24px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .topbar-left {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .topbar-title {
-            font-size: 14px;
-            font-weight: 500;
-            color: #e8e8e8;
+            padding: 0 40px;
         }
 
         .breadcrumb {
-            font-size: 12px;
-            color: #333;
+            font-size: 14px;
+            color: var(--text-muted);
         }
 
             .breadcrumb span {
-                color: #ff5c2b;
-            }
-
-        .topbar-right {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .user-pill {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: #141414;
-            border: 1px solid #1e1e1e;
-            border-radius: 20px;
-            padding: 4px 12px 4px 4px;
-        }
-
-        .user-avatar {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: #ff5c2b;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            font-weight: 600;
-            color: white;
-        }
-
-        .user-email {
-            font-size: 12px;
-            color: #555;
-        }
-
-        .logout-link {
-            font-size: 12px;
-            color: #444;
-            text-decoration: none;
-            padding: 5px 10px;
-            border: 1px solid #1e1e1e;
-            border-radius: 8px;
-            transition: all 0.15s;
-        }
-
-            .logout-link:hover {
-                border-color: #ff5c2b;
-                color: #ff5c2b;
+                font-weight: 700;
+                color: #fff;
+                margin-left: 5px;
             }
 
         .page-content {
-            padding: 28px;
+            padding: 10px 40px 40px;
             flex: 1;
         }
 
-        .ghost-strip {
-            height: 1px;
-            background: linear-gradient(90deg,transparent,rgba(255,92,43,0.2),transparent);
-            margin: 20px 0;
-        }
-
-        .ghost-strip-blue {
-            background: linear-gradient(90deg,transparent,rgba(55,138,221,0.15),transparent);
-        }
-
-        .ghost-strip-green {
-            background: linear-gradient(90deg,transparent,rgba(29,158,117,0.15),transparent);
-        }
-
-        .section-accent {
-            background: #141414;
-            border: 1px solid #1c1c1c;
-            border-left: 3px solid #ff5c2b;
-            border-radius: 0 10px 10px 0;
-            padding: 14px 18px;
-            position: relative;
-            overflow: hidden;
-        }
-
-            .section-accent::after {
-                content: '';
-                position: absolute;
-                top: 0;
-                right: 0;
-                width: 120px;
-                height: 100%;
-                background: linear-gradient(90deg,transparent,rgba(255,92,43,0.03));
-                pointer-events: none;
-            }
-
-            .section-accent.blue {
-                border-left-color: #378ADD;
-            }
-
-                .section-accent.blue::after {
-                    background: linear-gradient(90deg,transparent,rgba(55,138,221,0.03));
-                }
-
-            .section-accent.green {
-                border-left-color: #1D9E75;
-            }
-
-        .accent-title {
-            font-size: 10px;
-            color: #ff5c2b;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            font-weight: 500;
-        }
-
-        .section-accent.blue .accent-title {
-            color: #378ADD;
-        }
-
-        .section-accent.green .accent-title {
-            color: #1D9E75;
-        }
-
-        .accent-desc {
+        /* ALERTS (ALIGNED COLORS) */
+        .alert {
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
             font-size: 13px;
-            color: #666;
-            margin-top: 3px;
+            font-weight: 500;
+            border-left: 4px solid;
         }
 
         .alert-success {
             background: rgba(29,158,117,0.08);
-            border: 1px solid rgba(29,158,117,0.15);
-            border-left: 3px solid #1D9E75;
+            border-color: #1D9E75;
             color: #1D9E75;
-            padding: 11px 16px;
-            border-radius: 0 9px 9px 0;
-            margin-bottom: 20px;
-            font-size: 13px;
         }
 
         .alert-danger {
             background: rgba(226,75,74,0.08);
-            border: 1px solid rgba(226,75,74,0.15);
-            border-left: 3px solid #E24B4A;
+            border-color: #E24B4A;
             color: #E24B4A;
-            padding: 11px 16px;
-            border-radius: 0 9px 9px 0;
-            margin-bottom: 20px;
-            font-size: 13px;
         }
+
     </style>
 </head>
 <body>
 
-    <div class="sidebar" id="mainSidebar">
-        <div class="sb-top">
-            <a href="/Student/Index" class="sb-logo">F</a>
-            <span class="sb-brand">FutureTech</span>
-            <button class="sb-toggle" onclick="toggleSidebar()">
-                <svg id="sidebarIcon" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" /></svg>
-            </button>
+    <div class="sidebar">
+        <div class="sb-profile">
+            <div class="profile-img-container">
+                <div class="profile-img">@userInitial</div>
+            </div>
+            <div class="user-name">@userName</div>
+            <div class="user-email">@userEmail</div>
         </div>
+
         <div class="nav-items">
-            <a href="/Student/Index"
-               class="nav-item @(ViewData["ActivePage"]?.ToString() == "Students" ? "active" : "")">
-                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg>
-                <span class="nav-label">Students</span>
+            <a href="/Student/Index" class="nav-item @(ViewData["ActivePage"]?.ToString() == "Students" ? "active" : "")">
+                <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" /></svg>
+                Dashboard
             </a>
-            <a href="/Student/Add"
-               class="nav-item @(ViewData["ActivePage"]?.ToString() == "Add" ? "active" : "")">
-                <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="8.5" cy="7" r="4" /><line x1="20" y1="8" x2="20" y2="14" /><line x1="23" y1="11" x2="17" y2="11" /></svg>
-                <span class="nav-label">Add Student</span>
-            </a>
-            <div class="sb-divider"></div>
-            <div style="flex:1"></div>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <a href="/Student/Add" class="nav-item @(ViewData["ActivePage"]?.ToString() == "Add" ? "active" : "")">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z" /></svg>
+                    Students
+                </a>
+            }
+
             <a href="/Auth/Logout" class="nav-item">
-                <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>
-                <span class="nav-label">Logout</span>
+                <svg viewBox="0 0 24 24"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" /></svg>
+                Logout
             </a>
+        </div>
+
+        <div class="sb-footer">
+            <div class="active-users-label">Active Users</div>
+            <div class="user-stack">
+                <div class="stack-item"></div>
+                <div class="stack-item"></div>
+                <div class="stack-item"></div>
+                <div class="stack-item stack-more">+70</div>
+            </div>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/ec/World_map_blank_without_borders.svg" class="world-map" alt="map">
         </div>
     </div>
 
-    <div class="main-wrapper" id="mainWrapper">
+    <div class="main-wrapper">
         <div class="topbar">
-            <div class="topbar-left">
-                <div class="topbar-title">FutureTech Academy</div>
-                <div class="breadcrumb">/ <span>@ViewData["Title"]</span></div>
+            <div class="breadcrumb">
+                FutureTech Academy / <span>@ViewData["Title"]</span>
             </div>
-            <div class="topbar-right">
-                <div class="user-pill">
-                    <div class="user-avatar">
-                        @(User.Identity?.Name?.Substring(0, 1).ToUpper() ?? "U")
-                    </div>
-                    <span class="user-email">@User.Identity?.Name</span>
-                </div>
-                <a href="/Auth/Logout" class="logout-link">Logout</a>
+
+            <div style="font-size:10px; font-weight:800; color:var(--accent-orange); letter-spacing:1px;">
+                @(User.IsInRole("Admin") ? "ADMINISTRATOR" : "VIEWER ACCESS")
             </div>
         </div>
 
         <div class="page-content">
             @if (TempData["Success"] != null)
             {
-                <div class="alert-success">✓ @TempData["Success"]</div>
+                <div class="alert alert-success">✓ @TempData["Success"]</div>
             }
             @if (TempData["Error"] != null)
             {
-                <div class="alert-danger">✕ @TempData["Error"]</div>
+                <div class="alert alert-danger">✕ @TempData["Error"]</div>
             }
+
             @RenderBody()
         </div>
     </div>
-
-    <script>
-        function toggleSidebar(){
-            const sb=document.getElementById('mainSidebar');
-            const mw=document.getElementById('mainWrapper');
-            const icon=document.getElementById('sidebarIcon');
-            const expanded=sb.classList.toggle('expanded');
-            mw.classList.toggle('shifted',expanded);
-            icon.innerHTML=expanded?'<path d="M15 18l-6-6 6-6"/>':'<path d="M9 18l6-6-6-6"/>';
-            localStorage.setItem('sidebarExpanded',expanded);
-        }
-        (function(){
-            if(localStorage.getItem('sidebarExpanded')==='true'){
-                document.getElementById('mainSidebar').classList.add('expanded');
-                document.getElementById('mainWrapper').classList.add('shifted');
-                document.getElementById('sidebarIcon').innerHTML='<path d="M15 18l-6-6 6-6"/>';
-            }
-        })();
-    </script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>

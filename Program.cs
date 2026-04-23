@@ -15,6 +15,7 @@ builder.Services.AddAuthentication(options =>
 .AddCookie(options =>
 {
     options.LoginPath = "/Auth/Login";
+    options.AccessDeniedPath = "/Auth/AccessDenied";
 })
 .AddGoogle(options =>
 {
@@ -24,6 +25,7 @@ builder.Services.AddAuthentication(options =>
 
 builder.Services.AddSingleton<CosmosDbService>();
 builder.Services.AddSingleton<BlobStorageService>();
+builder.Services.AddSingleton<UserService>();
 
 var app = builder.Build();
 
@@ -44,7 +46,6 @@ app.MapControllerRoute(
     pattern: "{controller=Auth}/{action=Login}/{id?}");
 
 app.Run();
-
 /*
 try
 {

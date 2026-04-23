@@ -1,5 +1,5 @@
-﻿@{
-    ViewData["Title"] = "Login";
+﻿@model FutureTech.Models.LoginViewModel
+@{
     Layout = null;
 }
 <!DOCTYPE html>
@@ -7,7 +7,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FutureTech Academy</title>
+    <title>FutureTech Academy | Sign In</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <style>
         * {
@@ -16,66 +16,101 @@
             padding: 0;
         }
 
+        /* Lock the viewport to prevent scrolling */
+        html, body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
         body {
-            font-family: 'Inter',system-ui,sans-serif;
+            font-family: 'Inter', system-ui, sans-serif;
             background: #0a0a0a;
-            background-image: radial-gradient(circle,#161616 1px,transparent 1px);
+            /* Grid background restored */
+            background-image: radial-gradient(circle,#1c1c1c 1px,transparent 1px);
             background-size: 22px 22px;
-            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
-            overflow: hidden;
         }
 
+            /* Glows updated for full-screen span */
             body::before {
                 content: '';
                 position: fixed;
-                top: -150px;
-                left: -150px;
-                width: 500px;
-                height: 500px;
-                background: radial-gradient(circle,rgba(255,92,43,0.07) 0%,transparent 65%);
+                top: -100px;
+                left: -100px;
+                width: 600px;
+                height: 600px;
+                background: radial-gradient(circle,rgba(255,92,43,0.1) 0%,transparent 65%);
                 pointer-events: none;
+                z-index: 0;
             }
 
             body::after {
                 content: '';
                 position: fixed;
-                bottom: -150px;
-                right: -150px;
-                width: 600px;
-                height: 600px;
-                background: radial-gradient(circle,rgba(55,138,221,0.05) 0%,transparent 65%);
+                bottom: -100px;
+                right: -100px;
+                width: 700px;
+                height: 700px;
+                background: radial-gradient(circle,rgba(55,138,221,0.08) 0%,transparent 65%);
                 pointer-events: none;
+                z-index: 0;
             }
 
         .card {
-            background: #111;
-            border: 1px solid #1c1c1c;
-            border-radius: 18px;
-            padding: 40px;
+            /* Full screen container but transparent to see the grid */
+            background: transparent;
             width: 100%;
-            max-width: 400px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             position: relative;
             z-index: 1;
+            padding: 40px;
         }
 
+            /* Top accent line */
             .card::before {
                 content: '';
                 position: absolute;
                 top: 0;
                 left: 0;
                 right: 0;
-                height: 2px;
+                height: 3px;
                 background: linear-gradient(90deg,#ff5c2b,#378ADD,transparent);
-                border-radius: 18px 18px 0 0;
+                z-index: 2;
             }
 
+        /* Centered content wrapper */
+        .login-content {
+            width: 100%;
+            max-width: 400px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        keyframes fadeIn {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
         .logo {
-            width: 46px;
-            height: 46px;
+            width: 48px;
+            height: 48px;
             background: #ff5c2b;
             border-radius: 13px;
             display: flex;
@@ -84,104 +119,224 @@
             font-size: 18px;
             font-weight: 700;
             color: white;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 16px rgba(255, 92, 43, 0.2);
         }
 
         .app-name {
-            font-size: 20px;
+            font-size: 24px;
             font-weight: 600;
-            color: #e8e8e8;
+            color: #ffffff;
             margin-bottom: 4px;
+            letter-spacing: -0.01em;
         }
 
         .app-sub {
-            font-size: 13px;
-            color: #333;
-            margin-bottom: 28px;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 32px;
         }
 
-        .divider {
-            height: 1px;
-            background: linear-gradient(90deg,transparent,rgba(255,92,43,0.2),transparent);
-            margin-bottom: 24px;
+        /* UI Boxes */
+        .success-box, .error-box {
+            padding: 14px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            border-left: 4px solid;
+        }
+
+        .success-box {
+            background: rgba(29,158,117,0.1);
+            border-color: #1D9E75;
+            color: #1D9E75;
         }
 
         .error-box {
-            background: rgba(226,75,74,0.08);
-            border: 1px solid rgba(226,75,74,0.15);
-            border-left: 3px solid #E24B4A;
+            background: rgba(226,75,74,0.1);
+            border-color: #E24B4A;
             color: #E24B4A;
-            padding: 11px 14px;
-            border-radius: 0 9px 9px 0;
-            font-size: 13px;
-            margin-bottom: 18px;
         }
 
-        .label {
-            font-size: 10px;
-            color: #2e2e2e;
+        .section-label {
+            font-size: 11px;
+            color: #444;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
-            text-align: center;
-            margin-bottom: 14px;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            font-weight: 600;
         }
 
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+            .field label {
+                font-size: 11px;
+                color: #666;
+                font-weight: 500;
+            }
+
+            .field input {
+                background: rgba(22, 22, 22, 0.8);
+                border: 1px solid #222;
+                border-radius: 10px;
+                padding: 13px 15px;
+                font-size: 14px;
+                color: #fff;
+                outline: none;
+                width: 100%;
+                transition: all 0.2s;
+                backdrop-filter: blur(4px);
+            }
+
+                .field input:focus {
+                    border-color: #ff5c2b;
+                    background: rgba(30, 30, 30, 0.9);
+                }
+
+        .btn-login {
+            width: 100%;
+            background: #ff5c2b;
+            border: none;
+            color: white;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.2s;
+        }
+
+            .btn-login:hover {
+                background: #e04d20;
+                transform: translateY(-1px);
+                box-shadow: 0 10px 20px rgba(255, 92, 43, 0.15);
+            }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 24px 0;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: #1c1c1c;
+        }
+
+        .divider-text {
+            font-size: 11px;
+            color: #333;
+        }
+
+        /* Social Auth */
         .google-btn {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 12px;
             width: 100%;
-            padding: 12px 16px;
+            padding: 13px;
             background: #161616;
             border: 1px solid #1e1e1e;
             border-radius: 10px;
             color: #d8d8d8;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 500;
             text-decoration: none;
-            transition: border-color 0.15s;
-            font-family: inherit;
+            transition: all 0.2s;
         }
 
             .google-btn:hover {
                 border-color: #ff5c2b;
-                color: #e8e8e8;
+                background: #1a1a1a;
+                color: #fff;
             }
+
+        .viewer-note {
+            background: rgba(55,138,221,0.06);
+            border: 1px solid rgba(55,138,221,0.12);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-top: 24px;
+            font-size: 11px;
+            color: #378ADD;
+            line-height: 1.6;
+        }
 
         .footer-note {
             font-size: 11px;
-            color: #1e1e1e;
+            color: #222;
             text-align: center;
-            margin-top: 20px;
+            margin-top: 24px;
         }
     </style>
 </head>
 <body>
     <div class="card">
-        <div class="logo">F</div>
-        <div class="app-name">FutureTech Academy</div>
-        <div class="app-sub">Student Management Portal</div>
-        <div class="divider"></div>
+        <div class="login-content">
+            <div class="logo">F</div>
+            <h1 class="app-name">FutureTech Academy</h1>
+            <p class="app-sub">Student Management Portal</p>
 
-        @if (Context.Request.Query.ContainsKey("error"))
-        {
-            <div class="error-box">@Context.Request.Query["error"]</div>
-        }
+            @if (TempData["Success"] != null)
+            {
+                <div class="success-box">✓ @TempData["Success"]</div>
+            }
+            @if (!string.IsNullOrEmpty(Model?.Error))
+            {
+                <div class="error-box">@Model.Error</div>
+            }
+            @if (Context.Request.Query.ContainsKey("error"))
+            {
+                <div class="error-box">@Context.Request.Query["error"]</div>
+            }
 
-        <div class="label">Sign in to continue</div>
+            <div class="section-label">Admin sign in</div>
+            <form method="post" action="/Auth/Login">
+                @Html.AntiForgeryToken()
+                <div class="field">
+                    <label>Email</label>
+                    <input asp-for="Email" type="email" placeholder="admin@example.com" />
+                </div>
+                <div class="field">
+                    <label>Password</label>
+                    <input asp-for="Password" type="password" placeholder="••••••••" />
+                </div>
+                <button type="submit" class="btn-login">Sign In</button>
+            </form>
 
-        <a href="/Auth/GoogleLogin" class="google-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24">
-                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
-                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
-            </svg>
-            Continue with Google
-        </a>
+            <div class="divider">
+                <div class="divider-line"></div>
+                <span class="divider-text">or</span>
+                <div class="divider-line"></div>
+            </div>
 
-        <p class="footer-note">FutureTech Academy · Student Management System</p>
+            <a href="/Auth/GoogleLogin" class="google-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                </svg>
+                Continue with Google
+            </a>
+
+            <div class="viewer-note">
+                Signing in with Google gives you <strong>Viewer</strong> access.
+                Contact the admin to request elevated permissions.
+            </div>
+
+            <p class="footer-note">FutureTech Academy · Student Management System</p>
+        </div>
     </div>
 </body>
 </html>

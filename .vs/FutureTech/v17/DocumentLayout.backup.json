@@ -3,15 +3,71 @@
   "WorkspaceRootPath": "C:\\Users\\azani\\Project\\FutureTech\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{D7429DA1-AC56-4B6B-9D11-A68183CFD627}|..\\FutureTech.Test\\FutureTech.Test.csproj|c:\\users\\azani\\project\\futuretech.test\\futuretech.test.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\models\\student.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:models\\student.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\views\\student\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:views\\student\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\views\\auth\\setup.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:views\\auth\\setup.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\views\\auth\\accessdenied.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:views\\auth\\accessdenied.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\controllers\\studentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:controllers\\studentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7429DA1-AC56-4B6B-9D11-A68183CFD627}|..\\FutureTech.Test\\FutureTech.Test.csproj|c:\\users\\azani\\project\\futuretech.test\\futuretech.test.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\services\\roleservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:services\\roleservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\models\\passwordhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:models\\passwordhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\models\\setupviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:models\\setupviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\models\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:models\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\models\\appuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:models\\appuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\models\\student.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:models\\student.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D7429DA1-AC56-4B6B-9D11-A68183CFD627}|..\\FutureTech.Test\\FutureTech.Test.csproj|c:\\users\\azani\\project\\futuretech.test\\studentmodeltests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
@@ -20,16 +76,8 @@
       "AbsoluteMoniker": "D:0:0:{D7429DA1-AC56-4B6B-9D11-A68183CFD627}|..\\FutureTech.Test\\FutureTech.Test.csproj|c:\\users\\azani\\project\\futuretech.test\\blobstorageservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\services\\roleservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:services\\roleservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\services\\cosmosdbservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -40,28 +88,8 @@
       "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:services\\blobstorageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\views\\student\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:views\\student\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{270BEB54-7700-444C-9956-DCFF00600F4B}|FutureTech.csproj|c:\\users\\azani\\project\\futuretech\\views\\student\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -79,7 +107,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 11,
+          "SelectedChildIndex": 14,
           "Children": [
             {
               "$type": "Bookmark",
@@ -127,8 +155,138 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Setup.cshtml",
+              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Views\\Auth\\Setup.cshtml",
+              "RelativeDocumentMoniker": "Views\\Auth\\Setup.cshtml",
+              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Views\\Auth\\Setup.cshtml",
+              "RelativeToolTip": "Views\\Auth\\Setup.cshtml",
+              "ViewState": "AgIAAFwAAAAAAAAAAAAUwGQAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-22T20:44:48.276Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKAAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-10T21:00:36.687Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "StudentController.cs",
+              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Controllers\\StudentController.cs",
+              "RelativeDocumentMoniker": "Controllers\\StudentController.cs",
+              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Controllers\\StudentController.cs",
+              "RelativeToolTip": "Controllers\\StudentController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIkAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-10T21:05:24.61Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "FutureTech.Test",
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAIMBAAAAAAAAAAAUwJUBAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-11T21:52:18.303Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "UserService.cs",
+              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Services\\UserService.cs",
+              "RelativeDocumentMoniker": "Services\\UserService.cs",
+              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Services\\UserService.cs",
+              "RelativeToolTip": "Services\\UserService.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAEwA8AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T20:34:22.216Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Views\\Auth\\Login.cshtml",
+              "RelativeDocumentMoniker": "Views\\Auth\\Login.cshtml",
+              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Views\\Auth\\Login.cshtml",
+              "RelativeToolTip": "Views\\Auth\\Login.cshtml",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAIwF8AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-10T21:34:11.571Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Views\\Student\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Student\\Index.cshtml",
+              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Views\\Student\\Index.cshtml",
+              "RelativeToolTip": "Views\\Student\\Index.cshtml",
+              "ViewState": "AgIAAFABAAAAAAAAAAAAAD4AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-11T21:53:47.02Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "appsettings.Development.json",
+              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\appsettings.Development.json",
+              "RelativeToolTip": "appsettings.Development.json",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABMAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-10T21:26:23.991Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAkwC8AAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-10T21:08:08.332Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AccessDenied.cshtml",
+              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Views\\Auth\\AccessDenied.cshtml",
+              "RelativeDocumentMoniker": "Views\\Auth\\AccessDenied.cshtml",
+              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Views\\Auth\\AccessDenied.cshtml",
+              "RelativeToolTip": "Views\\Auth\\AccessDenied.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAuwGEAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-22T20:46:26.692Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "FutureTech.Test.csproj",
               "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech.Test\\FutureTech.Test.csproj",
               "RelativeDocumentMoniker": "..\\FutureTech.Test\\FutureTech.Test.csproj",
               "ToolTip": "C:\\Users\\azani\\Project\\FutureTech.Test\\FutureTech.Test.csproj",
@@ -140,85 +298,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "StudentModelTests.cs",
-              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech.Test\\StudentModelTests.cs",
-              "RelativeDocumentMoniker": "..\\FutureTech.Test\\StudentModelTests.cs",
-              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech.Test\\StudentModelTests.cs",
-              "RelativeToolTip": "..\\FutureTech.Test\\StudentModelTests.cs",
-              "ViewState": "AgIAAHYAAAAAAAAAAAAUwHIAAAAkAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-22T14:01:02.898Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "BlobStorageServiceTests.cs",
-              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech.Test\\BlobStorageServiceTests.cs",
-              "RelativeDocumentMoniker": "..\\FutureTech.Test\\BlobStorageServiceTests.cs",
-              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech.Test\\BlobStorageServiceTests.cs",
-              "RelativeToolTip": "..\\FutureTech.Test\\BlobStorageServiceTests.cs",
-              "ViewState": "AgIAAFwAAAAAAAAAAAAAAFoAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-22T13:56:11.79Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 11,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\appsettings.json",
-              "RelativeDocumentMoniker": "appsettings.json",
-              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\appsettings.json",
-              "RelativeToolTip": "appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAADAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-04-10T21:04:23.452Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Student.cs",
-              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Models\\Student.cs",
-              "RelativeDocumentMoniker": "Models\\Student.cs",
-              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Models\\Student.cs",
-              "RelativeToolTip": "Models\\Student.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAkwAwAAAA1AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-10T21:01:09.925Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "StudentController.cs",
-              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Controllers\\StudentController.cs",
-              "RelativeDocumentMoniker": "Controllers\\StudentController.cs",
-              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Controllers\\StudentController.cs",
-              "RelativeToolTip": "Controllers\\StudentController.cs",
-              "ViewState": "AgIAAH4AAAAAAAAAAAAowIsAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-10T21:05:24.61Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "launchSettings.json",
-              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Properties\\launchSettings.json",
-              "RelativeDocumentMoniker": "Properties\\launchSettings.json",
-              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Properties\\launchSettings.json",
-              "RelativeToolTip": "Properties\\launchSettings.json",
-              "ViewState": "AgIAABMAAAAAAAAAAAAuwBwAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-04-10T21:48:10.38Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
               "Title": "RoleService.cs",
               "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Services\\RoleService.cs",
               "RelativeDocumentMoniker": "Services\\RoleService.cs",
@@ -231,7 +311,119 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 12,
+              "Title": "PasswordHelper.cs",
+              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Models\\PasswordHelper.cs",
+              "RelativeDocumentMoniker": "Models\\PasswordHelper.cs",
+              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Models\\PasswordHelper.cs",
+              "RelativeToolTip": "Models\\PasswordHelper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAgwAgAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T20:32:35.169Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "SetupViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Models\\SetupViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\SetupViewModel.cs",
+              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Models\\SetupViewModel.cs",
+              "RelativeToolTip": "Models\\SetupViewModel.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAswBMAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T20:31:21.794Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "LoginViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Models\\LoginViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\LoginViewModel.cs",
+              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Models\\LoginViewModel.cs",
+              "RelativeToolTip": "Models\\LoginViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T20:02:16.229Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "AppUser.cs",
+              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Models\\AppUser.cs",
+              "RelativeDocumentMoniker": "Models\\AppUser.cs",
+              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Models\\AppUser.cs",
+              "RelativeToolTip": "Models\\AppUser.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAA1wB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T20:00:17.288Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "StudentModelTests.cs",
+              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech.Test\\StudentModelTests.cs",
+              "RelativeDocumentMoniker": "..\\FutureTech.Test\\StudentModelTests.cs",
+              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech.Test\\StudentModelTests.cs",
+              "RelativeToolTip": "..\\FutureTech.Test\\StudentModelTests.cs",
+              "ViewState": "AgIAAHYAAAAAAAAAAAAUwHIAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T14:01:02.898Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "BlobStorageServiceTests.cs",
+              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech.Test\\BlobStorageServiceTests.cs",
+              "RelativeDocumentMoniker": "..\\FutureTech.Test\\BlobStorageServiceTests.cs",
+              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech.Test\\BlobStorageServiceTests.cs",
+              "RelativeToolTip": "..\\FutureTech.Test\\BlobStorageServiceTests.cs",
+              "ViewState": "AgIAAFwAAAAAAAAAAAAAAFoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T13:56:11.79Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-10T21:04:23.452Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Student.cs",
+              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Models\\Student.cs",
+              "RelativeDocumentMoniker": "Models\\Student.cs",
+              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Models\\Student.cs",
+              "RelativeToolTip": "Models\\Student.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAkwAwAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-10T21:01:09.925Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Properties\\launchSettings.json",
+              "RelativeToolTip": "Properties\\launchSettings.json",
+              "ViewState": "AgIAABMAAAAAAAAAAAAuwBwAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-10T21:48:10.38Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
               "Title": "CosmosDbService.cs",
               "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Services\\CosmosDbService.cs",
               "RelativeDocumentMoniker": "Services\\CosmosDbService.cs",
@@ -239,25 +431,11 @@
               "RelativeToolTip": "Services\\CosmosDbService.cs",
               "ViewState": "AgIAAAMAAAAAAAAAAAAAACwAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-10T21:06:53.771Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-10T21:06:53.771Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAACoAAAAAAAAAAAAlwC0AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-10T21:08:08.332Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 21,
               "Title": "BlobStorageService.cs",
               "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Services\\BlobStorageService.cs",
               "RelativeDocumentMoniker": "Services\\BlobStorageService.cs",
@@ -265,77 +443,11 @@
               "RelativeToolTip": "Services\\BlobStorageService.cs",
               "ViewState": "AgIAAAYAAAAAAAAAAAAqwA8AAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-10T21:07:16.797Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-10T21:07:16.797Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "AuthController.cs",
-              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Controllers\\AuthController.cs",
-              "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
-              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Controllers\\AuthController.cs",
-              "RelativeToolTip": "Controllers\\AuthController.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAABAAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-10T21:00:36.687Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "appsettings.Development.json",
-              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\appsettings.Development.json",
-              "RelativeDocumentMoniker": "appsettings.Development.json",
-              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\appsettings.Development.json",
-              "RelativeToolTip": "appsettings.Development.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-04-10T21:26:23.991Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "Login.cshtml",
-              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Views\\Auth\\Login.cshtml",
-              "RelativeDocumentMoniker": "Views\\Auth\\Login.cshtml",
-              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Views\\Auth\\Login.cshtml",
-              "RelativeToolTip": "Views\\Auth\\Login.cshtml",
-              "ViewState": "AgIAAKcAAAAAAAAAAAAwwLQAAAAgAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-10T21:34:11.571Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Views\\Student\\Index.cshtml",
-              "RelativeDocumentMoniker": "Views\\Student\\Index.cshtml",
-              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Views\\Student\\Index.cshtml",
-              "RelativeToolTip": "Views\\Student\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAWAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-11T21:53:47.02Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "C:\\Users\\azani\\Project\\FutureTech\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAMYBAAAAAAAAAADwv9gBAAAHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-11T21:52:18.303Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 23,
               "Title": "Edit.cshtml",
               "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Views\\Student\\Edit.cshtml",
               "RelativeDocumentMoniker": "Views\\Student\\Edit.cshtml",
@@ -347,7 +459,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 24,
               "Title": "Add.cshtml",
               "DocumentMoniker": "C:\\Users\\azani\\Project\\FutureTech\\Views\\Student\\Add.cshtml",
               "RelativeDocumentMoniker": "Views\\Student\\Add.cshtml",

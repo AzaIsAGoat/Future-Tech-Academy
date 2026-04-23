@@ -465,3 +465,4 @@ C:\Users\azani\Project\FutureTech\obj\Debug\net8.0\refint\FutureTech.dll
 C:\Users\azani\Project\FutureTech\obj\Debug\net8.0\FutureTech.pdb
 C:\Users\azani\Project\FutureTech\obj\Debug\net8.0\FutureTech.genruntimeconfig.cache
 C:\Users\azani\Project\FutureTech\obj\Debug\net8.0\ref\FutureTech.dll
+C:\Users\azani\Project\FutureTech\bin\Debug\net8.0\BCrypt.Net-Next.dll
